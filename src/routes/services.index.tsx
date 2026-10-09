@@ -6,7 +6,7 @@ const filters: { id: BizType | "all"; label: string }[] = [
   { id: "all", label: "All" }, { id: "local", label: "Local business" }, { id: "online", label: "Online brand" }, { id: "b2b", label: "B2B" }, { id: "new", label: "New business" },
 ];
 const t = "Services — Techeas Marketing";
-const d = "Social media, paid ads, local search, content, websites and lead generation for Indian businesses.";
+const d = "Graphic design, video editing, SEO, PR, brand shoots, social media, influencer marketing, paid campaigns and political campaign services.";
 
 export const Route = createFileRoute("/services/")({
   validateSearch: (s: Record<string, unknown>): { type?: BizType | "all" } => {

@@ -40,30 +40,30 @@
 
 :root {
   --radius: 1rem;
-  /* Brand: Navy #17365D, Cream #F6F2EB, Beige #E6E0D4, Charcoal #2A2F38, Black #14171D, Red #C8341A */
-  --background: oklch(0.961 0.009 84.6);
-  --foreground: oklch(0.205 0.012 264);
-  --card: oklch(0.981 0.006 84.6);
-  --card-foreground: oklch(0.205 0.012 264);
-  --popover: oklch(0.961 0.009 84.6);
-  --popover-foreground: oklch(0.205 0.012 264);
-  --primary: oklch(0.335 0.075 253);
-  --primary-foreground: oklch(0.961 0.009 84.6);
-  --secondary: oklch(0.906 0.015 84.6);
-  --secondary-foreground: oklch(0.205 0.012 264);
-  --muted: oklch(0.906 0.015 84.6);
-  --muted-foreground: oklch(0.42 0.015 264);
-  --accent: oklch(0.545 0.18 35);
-  --accent-foreground: oklch(0.961 0.009 84.6);
-  --destructive: oklch(0.545 0.18 35);
-  --destructive-foreground: oklch(0.961 0.009 84.6);
-  --border: oklch(0.86 0.016 84.6);
-  --input: oklch(0.86 0.016 84.6);
-  --ring: oklch(0.335 0.075 253);
-  --ink: oklch(0.205 0.012 264);
-  --ink-foreground: oklch(0.961 0.009 84.6);
-  --charcoal: oklch(0.298 0.017 264);
-  --beige: oklch(0.906 0.015 84.6);
+  /* Brand (from logo): Indigo #282B5C, Background #F7F5FB, Lavender-beige #E9E5F2, Charcoal #2A2B4A, Ink #14142B, Magenta #86267D */
+  --background: oklch(0.973 0.008 301.4);
+  --foreground: oklch(0.205 0.045 281.7);
+  --card: oklch(0.990 0.004 301.4);
+  --card-foreground: oklch(0.205 0.045 281.7);
+  --popover: oklch(0.973 0.008 301.4);
+  --popover-foreground: oklch(0.205 0.045 281.7);
+  --primary: oklch(0.315 0.086 277.6);
+  --primary-foreground: oklch(0.973 0.008 301.4);
+  --secondary: oklch(0.929 0.018 300.1);
+  --secondary-foreground: oklch(0.205 0.045 281.7);
+  --muted: oklch(0.929 0.018 300.1);
+  --muted-foreground: oklch(0.455 0.045 287.7);
+  --accent: oklch(0.451 0.164 332.0);
+  --accent-foreground: oklch(0.973 0.008 301.4);
+  --destructive: oklch(0.451 0.164 332.0);
+  --destructive-foreground: oklch(0.973 0.008 301.4);
+  --border: oklch(0.888 0.024 299.3);
+  --input: oklch(0.888 0.024 299.3);
+  --ring: oklch(0.315 0.086 277.6);
+  --ink: oklch(0.205 0.045 281.7);
+  --ink-foreground: oklch(0.973 0.008 301.4);
+  --charcoal: oklch(0.304 0.056 281.1);
+  --beige: oklch(0.929 0.018 300.1);
   --shadow-deep: 0 40px 80px -30px color-mix(in oklab, var(--primary) 45%, transparent);
   --shadow-soft: 0 20px 40px -24px color-mix(in oklab, var(--ink) 35%, transparent);
   --gradient-hero: radial-gradient(ellipse at 70% 40%, color-mix(in oklab, var(--beige) 90%, white) 0%, var(--background) 60%);
@@ -101,9 +101,17 @@
 @keyframes pageIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(3deg); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .floaty, .page-enter { animation: none; }
   .tilt:hover { transform: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; gap: 1.25rem; padding: 0 1.25rem; }
+  .marquee-track > div { margin-right: 0; }
+  .marquee-copy { display: none; }
 }

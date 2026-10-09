@@ -13,7 +13,9 @@ const nav = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">T</span>
+      <span className="h-8 w-10 overflow-hidden" aria-hidden="true">
+        <img src="/techeas-logo.png" alt="" className="h-auto w-full" />
+      </span>
       Techeas<span className="text-accent">.</span>
     </Link>
   );

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, ClosingCta, Faq } from "@/components/site/Blocks";
-import { Steps } from "./index";
+import { ProcessSection } from "@/components/site/ProcessSection";
 
 const t = "How it works — Techeas Marketing";
 const d = "From a free mini-audit to monthly reports: what happens after you reach out to Techeas.";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/how-it-works")({
   component: () => (
     <>
       <PageHero eyebrow="How it works" title="One clear plan. Numbers every month." />
-      <Steps />
+      <ProcessSection />
       <section className="mx-auto max-w-5xl px-5 pb-28 md:px-8"><Faq /></section>
       <ClosingCta />
     </>
