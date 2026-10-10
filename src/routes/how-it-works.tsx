@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, ClosingCta, Faq } from "@/components/site/Blocks";
-import { ProcessSection } from "@/components/site/ProcessSection";
+import { PageHero, ClosingCta, Faq, ProcessSection } from "@/components/site/Blocks";
 
 const t = "How it works — Techeas Marketing";
 const d = "From a free mini-audit to monthly reports: what happens after you reach out to Techeas.";

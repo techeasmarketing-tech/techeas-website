@@ -97,7 +97,9 @@ function ServiceDetail() {
         <Reveal delay={120} className="rounded-3xl border p-10">
           <p className="eyebrow text-accent">Price and fit</p>
           <p className="mt-6 font-display text-5xl font-bold">{s.price}</p>
-          <p className="mt-4 text-muted-foreground">Best for: {s.fits.map((f) => ({ local: "local shops and clinics", online: "online brands", b2b: "B2B and services firms", new: "new businesses" })[f]).join(", ")}.</p>
+          {s.fits.length > 0 && (
+            <p className="mt-4 text-muted-foreground">Best for: {s.fits.map((f) => ({ local: "local shops and clinics", online: "online brands", b2b: "B2B and services firms", new: "new businesses" })[f]).join(", ")}.</p>
+          )}
         </Reveal>
       </section>
 

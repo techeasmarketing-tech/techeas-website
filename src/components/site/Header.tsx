@@ -16,7 +16,7 @@ export function Logo() {
       <span className="h-8 w-10 overflow-hidden" aria-hidden="true">
         <img src="/techeas-logo.png" alt="" className="h-auto w-full" />
       </span>
-      Techeas<span className="text-accent">.</span>
+      Techeas Marketing Agency<span className="text-accent">.</span>
     </Link>
   );
 }

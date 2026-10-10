@@ -6,11 +6,11 @@ export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61569351506
 
 export type BizType = "local" | "online" | "b2b" | "new";
 
-export const businessTypes: { id: BizType; title: string; body: string; glyph: string }[] = [
-  { id: "local", title: "A local shop or clinic.", body: "Get found on Google Maps and fill your calendar or counter.", glyph: "pin" },
-  { id: "online", title: "An online brand.", body: "Turn Instagram and Google ads into orders you can count.", glyph: "box" },
-  { id: "b2b", title: "A B2B or services firm.", body: "Reach decision makers and get qualified calls, not likes.", glyph: "bars" },
-  { id: "new", title: "A new business.", body: "Launch with one clear plan and a budget you control.", glyph: "rocket" },
+export const businessTypes: { id: BizType; title: string; body: string; glyph: string; photo: ImageKey }[] = [
+  { id: "local", title: "A local shop or clinic.", body: "Get found on Google Maps and fill your calendar or counter.", glyph: "pin", photo: "officeDesks" },
+  { id: "online", title: "An online brand.", body: "Turn Instagram and Google ads into orders you can count.", glyph: "box", photo: "officeLaptop" },
+  { id: "b2b", title: "A B2B or services firm.", body: "Reach decision makers and get qualified calls, not likes.", glyph: "bars", photo: "whiteboard" },
+  { id: "new", title: "A new business.", body: "Launch with one clear plan and a budget you control.", glyph: "rocket", photo: "desk" },
 ];
 
 export type Service = {
@@ -25,150 +25,140 @@ export type Service = {
   pairs: string[];
 };
 
+const defaultGet = (name: string) => [
+  `A plan for ${name.toLowerCase()} built around your real products and customers.`,
+  "Work delivered on an agreed schedule every [week/month].",
+  "A one-page report on enquiries and what we will change.",
+  "One call a month to go through it with you.",
+];
+
 export const services: Service[] = [
-  {
-    slug: "social-media-management",
-    name: "Social media marketing",
-    short: "Platform-ready content, publishing and community management.",
-    heroTitle: "Social media marketing built around your business",
-    heroBody: "Plan and publish consistent content across your social channels, manage community interactions and review performance with a clear monthly report.",
-    price: "From ₹[X] a month",
-    fits: ["local", "online", "new"],
-    getList: [
-      "A content plan shaped around your products, audience and goals.",
-      "Platform-ready posts, stories and short-form content.",
-      "Publishing and community management on agreed channels.",
-      "A report on reach, engagement and enquiries, with next steps.",
-    ],
-    pairs: ["content-and-video", "influencer-marketing"],
-  },
-  {
-    slug: "paid-ads",
-    name: "Meta and Google Ads campaign",
-    short: "Campaign setup and optimization across Meta and Google.",
-    heroTitle: "Meta and Google campaigns with clear performance tracking",
-    heroBody: "Plan, launch and optimize paid campaigns across Meta and Google, with reporting on spend, leads and conversions.",
-    price: "From ₹[X] a month plus your ad budget",
-    fits: ["online", "b2b", "new", "local"],
-    getList: [
-      "Campaign objectives, audience and creative planned before launch.",
-      "Setup and management across Meta Ads and Google Ads.",
-      "Ongoing performance checks and agreed campaign optimizations.",
-      "A report on spend, leads and conversions.",
-    ],
-    pairs: ["graphic-designing", "seo-and-google-business-profile"],
-  },
-  {
-    slug: "seo-and-google-business-profile",
-    name: "SEO",
-    short: "Improve your website’s visibility in relevant search results.",
-    heroTitle: "Build stronger visibility in organic search",
-    heroBody: "Improve your site’s technical foundations, content and search relevance so prospective customers can find your business through organic search.",
-    price: "From ₹[X] a month",
-    fits: ["local", "online", "b2b"],
-    getList: [
-      "A review of your website and current organic search visibility.",
-      "Keyword and content recommendations relevant to your services.",
-      "On-page and technical improvements prioritized by impact.",
-      "Regular progress reporting with clear next steps.",
-    ],
-    pairs: ["social-media-management", "pr-marketing"],
-  },
   {
     slug: "graphic-designing",
     name: "Graphic designing",
-    short: "On-brand graphics for digital channels and campaigns.",
-    heroTitle: "Design that makes your brand easy to recognize",
-    heroBody: "Create consistent visual assets for social media, advertising and other brand communications, shaped around your identity and campaign needs.",
+    short: "Posts, ads and brand visuals that look like you.",
+    heroTitle: "Design that makes people stop and look",
+    heroBody: "Social posts, ad creatives, brochures and brand visuals designed around your business and ready to use on every platform.",
     price: "From ₹[X] a month",
     fits: ["local", "online", "b2b", "new"],
-    getList: [
-      "A visual direction aligned with your brand identity.",
-      "Campaign and social media graphics in agreed formats.",
-      "Design files prepared for the channels where they will appear.",
-      "Revisions managed through an agreed feedback process.",
-    ],
-    pairs: ["social-media-management", "paid-ads"],
+    getList: defaultGet("Graphic designing"),
+    pairs: ["social-media-marketing", "video-editing"],
   },
   {
-    slug: "content-and-video",
-    name: "Video Editing",
-    short: "Edited video content for social, advertising and digital use.",
-    heroTitle: "Video edits that keep your story moving",
-    heroBody: "Turn your footage into polished videos for social channels, ads and other digital placements, with formats tailored to where each video will be used.",
-    price: "From ₹[X] per project",
-    fits: ["local", "online", "b2b", "new"],
-    getList: [
-      "Footage review and editing direction for the intended audience.",
-      "Edited videos formatted for agreed platforms and placements.",
-      "Titles, captions, transitions and sound treatment as needed.",
-      "Revisions and final exports in agreed file formats.",
-    ],
-    pairs: ["brand-shoots", "social-media-management"],
+    slug: "video-editing",
+    name: "Video editing",
+    short: "Reels, ads and brand videos edited to hold attention.",
+    heroTitle: "Videos edited to keep people watching",
+    heroBody: "We turn your raw footage into reels, ads and brand videos cut for Instagram, YouTube and WhatsApp.",
+    price: "From ₹[X] a month",
+    fits: ["local", "online", "new"],
+    getList: defaultGet("Video editing"),
+    pairs: ["brands-shoot", "social-media-marketing"],
+  },
+  {
+    slug: "seo",
+    name: "SEO",
+    short: "Be found when nearby customers search.",
+    heroTitle: "Be found when nearby customers search",
+    heroBody: "We set up and improve your Google listing and pages so people nearby find you first.",
+    price: "From ₹[X] a month",
+    fits: ["local", "online", "b2b"],
+    getList: defaultGet("SEO"),
+    pairs: ["social-media-marketing", "websites-and-landing-pages"],
   },
   {
     slug: "pr-marketing",
     name: "PR marketing",
-    short: "Plan communications that build awareness and credibility.",
-    heroTitle: "Put your brand story in front of the right audiences",
-    heroBody: "Shape your key messages, plan relevant outreach and coordinate communications that strengthen awareness and credibility for your business.",
+    short: "Get your brand talked about in the right places.",
+    heroTitle: "Get your brand talked about in the right places",
+    heroBody: "We write and pitch your stories to media, bloggers and local publications so more people hear about you.",
     price: "From ₹[X] a month",
-    fits: ["local", "online", "b2b", "new"],
-    getList: [
-      "Core messages and story angles for your brand or announcement.",
-      "A communications plan aligned with your business priorities.",
-      "Media and audience outreach coordinated with your team.",
-      "An activity summary and recommendations for next steps.",
-    ],
-    pairs: ["influencer-marketing", "social-media-management"],
+    fits: ["b2b", "online", "new"],
+    getList: defaultGet("PR marketing"),
+    pairs: ["influencer-marketing", "social-media-marketing"],
   },
   {
-    slug: "brand-shoots",
-    name: "Brand shoots",
-    short: "Photography and video captured for your brand and campaigns.",
-    heroTitle: "Original visuals made for your brand",
-    heroBody: "Plan and produce a brand shoot that captures your people, products or spaces and gives your team useful visuals for marketing.",
-    price: "From ₹[X] per shoot",
-    fits: ["local", "online", "b2b", "new"],
+    slug: "brands-shoot",
+    name: "Brands shoot",
+    short: "Product and brand shoots made around your real work.",
+    heroTitle: "Shoots that show your brand as it really is",
+    heroBody: "Photo and video shoots of your products, team and space, shot at your business, not stock images, and ready for your pages, ads and website.",
+    price: "From ₹[X] a shoot",
+    fits: ["local", "online", "new"],
+    getList: defaultGet("Brand shoots"),
+    pairs: ["video-editing", "graphic-designing"],
+  },
+  {
+    slug: "social-media-marketing",
+    name: "Social media marketing",
+    short: "Weekly posts, replies and reports for your brand pages.",
+    heroTitle: "Social media that brings in customers, not just likes",
+    heroBody: "We plan, post and reply on your Instagram and Facebook pages and send you a report on what each post produced.",
+    price: "From ₹[X] a month",
+    fits: ["local", "online", "new"],
     getList: [
-      "A shoot brief and shot list based on your intended use.",
-      "Photography or video captured at the agreed location.",
-      "Selected and edited assets prepared for agreed channels.",
-      "Final files delivered in agreed formats.",
+      "[X] posts and [Y] stories planned around your real products and customers.",
+      "Replies to comments and messages within [N] hours on working days.",
+      "Photos or short reels from one shoot every [N] weeks.",
+      "A one-page report on followers, enquiries and what we will change.",
+      "One call a month to go through it with you.",
     ],
-    pairs: ["content-and-video", "graphic-designing"],
+    pairs: ["video-editing", "meta-and-google-ads"],
   },
   {
     slug: "influencer-marketing",
     name: "Influencer marketing",
-    short: "Creator collaborations planned around your brand and audience.",
-    heroTitle: "Creator partnerships with a clear purpose",
-    heroBody: "Find and coordinate relevant creator collaborations, align campaign deliverables and review the results against your goals.",
-    price: "From ₹[X] per campaign",
-    fits: ["local", "online", "new"],
-    getList: [
-      "Campaign goals and creator selection criteria.",
-      "Creator research and collaboration coordination.",
-      "Briefs, deliverables and publishing schedules agreed in advance.",
-      "Campaign reporting based on available performance data.",
-    ],
-    pairs: ["social-media-management", "brand-shoots"],
+    short: "Creators who reach your customers, tracked to enquiries.",
+    heroTitle: "Creators who bring you real customers",
+    heroBody: "We find the right influencers for your audience, manage the campaign and track what each one produced.",
+    price: "From ₹[X] a campaign",
+    fits: ["online", "new"],
+    getList: defaultGet("Influencer marketing"),
+    pairs: ["social-media-marketing", "pr-marketing"],
+  },
+  {
+    slug: "meta-and-google-ads",
+    name: "Meta and Google ads campaign",
+    short: "Meta and Google campaigns tracked to enquiries and sales.",
+    heroTitle: "Ads you can trace to enquiries and sales",
+    heroBody: "We run Meta and Google campaigns and track every rupee to the calls, messages and orders it produced.",
+    price: "From ₹[X] a month plus your ad budget",
+    fits: ["online", "b2b", "new", "local"],
+    getList: defaultGet("Meta and Google ads"),
+    pairs: ["websites-and-landing-pages", "lead-generation"],
   },
   {
     slug: "political-campaign",
     name: "Political campaign",
-    short: "Campaign communications, creative and digital coordination.",
-    heroTitle: "Coordinated communications for political campaigns",
-    heroBody: "Plan campaign messaging, creative and digital communications across agreed channels, with clear approvals and activity reporting.",
-    price: "From ₹[X] per campaign",
-    fits: ["local", "b2b", "new"],
-    getList: [
-      "Campaign objectives, key messages and communication plan.",
-      "Creative assets and content for approved campaign channels.",
-      "Coordination of publishing and campaign communications.",
-      "Activity reporting and recommendations during the campaign.",
-    ],
-    pairs: ["graphic-designing", "paid-ads"],
+    short: "Digital campaigns for candidates and parties.",
+    heroTitle: "Digital campaigns that reach people where they are",
+    heroBody: "Social media, video, ads and on-ground content planned together for candidates and parties, with clear reporting on reach.",
+    price: "From ₹[X]",
+    fits: [],
+    getList: defaultGet("Political campaign"),
+    pairs: ["social-media-marketing", "meta-and-google-ads"],
+  },
+  {
+    slug: "websites-and-landing-pages",
+    name: "Websites and landing pages",
+    short: "Fast pages built to turn visits into calls.",
+    heroTitle: "Pages built to turn visits into calls",
+    heroBody: "Fast, clear websites and landing pages with one job: get the visitor to call, message or order.",
+    price: "From ₹[X]",
+    fits: ["b2b", "new", "online"],
+    getList: defaultGet("Your website"),
+    pairs: ["meta-and-google-ads", "seo"],
+  },
+  {
+    slug: "lead-generation",
+    name: "Lead generation",
+    short: "Forms and WhatsApp follow-up that your sales team can use.",
+    heroTitle: "Leads your sales team can actually use",
+    heroBody: "Forms, WhatsApp follow-up and simple tracking so every enquiry reaches someone who can close it.",
+    price: "From ₹[X] a month",
+    fits: ["b2b", "online"],
+    getList: defaultGet("Lead generation"),
+    pairs: ["meta-and-google-ads", "websites-and-landing-pages"],
   },
 ];
 
@@ -180,16 +170,30 @@ export const proof = [
   { big: "[X]", text: "clients served across [N] cities since [year]." },
 ];
 
-export const steps = [
-  "We send you a free mini-audit of your current social pages and Google listing.",
-  "We agree what a good month looks like for your business.",
-  "We run the plan and send you a short report every [week/month].",
-  "We change course when the numbers do not move.",
+export const steps: { icon: "research" | "execute" | "optimize"; title: string; body: string; photo: ImageKey }[] = [
+  {
+    icon: "research",
+    title: "Research & Strategy",
+    body: "Understand the market, audience, and goals. Build a clear roadmap.",
+    photo: "whiteboard",
+  },
+  {
+    icon: "execute",
+    title: "Execution & Marketing",
+    body: "Launch campaigns, create content, and drive traffic with precision.",
+    photo: "openOffice",
+  },
+  {
+    icon: "optimize",
+    title: "Optimization & Growth",
+    body: "Analyze results, refine tactics, and scale what works.",
+    photo: "presenting",
+  },
 ];
 
 export const pricing = [
   { name: "Social media marketing", price: "₹[X]", note: "a month." },
-  { name: "Meta and Google Ads campaign", price: "₹[X]", note: "a month plus your ad budget." },
+  { name: "Meta and Google ads", price: "₹[X]", note: "a month plus your ad budget." },
   { name: "SEO", price: "₹[X]", note: "a month." },
 ];
 
@@ -257,4 +261,57 @@ export const clientLogos: { file: string; alt: string }[] = [
   { file: "legacy-estd-1918.webp", alt: "Legacy, Estd. 1918" },
   { file: "achiever-sports.webp", alt: "Achiever Sports" },
   { file: "namaste-meerut.webp", alt: "Namaste Meerut" },
+];
+
+// Temporary placeholder photos from Unsplash (free under the Unsplash License).
+// To use your own image later, set `src` to a plain path, e.g. "/images/team.jpg" (file in public/images/).
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70`;
+
+export const images = {
+  team: {
+    src: unsplash("photo-1677078610072-7f11ebc4d4d7"),
+    alt: "A team of four working together around a table with laptops in a meeting room",
+  },
+  whiteboard: {
+    src: unsplash("photo-1557804506-669a67965ba0"),
+    alt: "Three colleagues with laptops watching a teammate explain at a whiteboard",
+  },
+  officeLaptop: {
+    src: unsplash("photo-1758876017801-f5a892ee460a"),
+    alt: "A woman working on a laptop at her desk in a modern office",
+  },
+  desk: {
+    src: unsplash("photo-1638202947561-e372255007b3"),
+    alt: "A woman working at a desk with a laptop",
+  },
+  presenting: {
+    src: unsplash("photo-1542744173-8e7e53415bb0"),
+    alt: "A man presenting to colleagues seated at a table with laptops",
+  },
+  openOffice: {
+    src: unsplash("photo-1748256622734-92241ae7b43f"),
+    alt: "Colleagues working at their computers in a bright open-plan office",
+  },
+  officeWorkers: {
+    src: unsplash("photo-1758762641372-e3b52bf061d4"),
+    alt: "People working at their desks in a modern office",
+  },
+  teamDesk: {
+    src: unsplash("photo-1573879410256-20077162463f"),
+    alt: "Colleagues working together at a table in a bright open office",
+  },
+  officeDesks: {
+    src: unsplash("photo-1560264280-88b68371db39"),
+    alt: "A busy open office with people working at their desks",
+  },
+};
+
+export type ImageKey = keyof typeof images;
+
+// "Follow every rupee from ad to sale" infographic on the homepage.
+export const traceFlow: { icon: "ad" | "enquiry" | "call" | "sale"; title: string; body: string }[] = [
+  { icon: "ad", title: "Ad or post", body: "People see you on Instagram, Google or Maps." },
+  { icon: "enquiry", title: "Enquiry", body: "They message, call or fill in a form." },
+  { icon: "call", title: "Conversation", body: "Your team replies and follows up." },
+  { icon: "sale", title: "Sale", body: "We tie the sale back to where it began." },
 ];
