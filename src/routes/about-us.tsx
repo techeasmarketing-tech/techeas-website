@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 const t = "About — Techeas Marketing";
 const d = "Techeas Marketing runs social media and digital marketing for Indian businesses and reports what every rupee produced.";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about-us")({
   head: () => ({ meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: () => (
     <>
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/about")({
             <h2 className="text-4xl">{h}</h2><p className="mt-4 text-lg opacity-80">{b}</p>
           </Reveal>
         ))}
-        <Reveal className="md:col-span-3 rounded-3xl border p-10"><p className="text-lg text-muted-foreground">[Team and company story to be supplied.]</p></Reveal>
+        <Reveal className="md:col-span-3 rounded-3xl border p-10"><p className="text-lg text-muted-foreground">Techeas Marketing is built around a simple idea: businesses should be able to understand what their marketing is doing. We bring strategy, creative work, and campaign management together, then focus on the enquiries and sales that matter to each business. By sharing clear results and adjusting the plan together, we help clients make more confident decisions about what to do next.</p></Reveal>
       </section>
       <ClosingCta />
     </>

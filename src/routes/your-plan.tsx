@@ -56,7 +56,7 @@ function YourPlan() {
         </div>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <LeadForm submitLabel="Request this plan" />
-          <p className="mt-6 text-center text-muted-foreground">Prefer to talk? <a href={WHATSAPP_URL} className="font-semibold text-foreground underline">WhatsApp</a> or call [Phone].</p>
+          <p className="mt-6 text-center text-muted-foreground">Prefer to talk? <a href={WHATSAPP_URL} className="font-semibold text-foreground underline">WhatsApp</a> or call +91 7017380716.</p>
         </div>
       </div>
     </section>

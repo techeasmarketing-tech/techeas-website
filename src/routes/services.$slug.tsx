@@ -44,7 +44,7 @@ function ServiceDetail() {
               <h1 className="display-xl mt-6">{s.heroTitle}</h1>
               <p className="mt-8 max-w-xl text-lg text-muted-foreground">{s.heroBody}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/contact" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground">Get a free mini-audit</Link>
+                <Link to="/contact-us" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground">Get a free mini-audit</Link>
                 <button onClick={() => { plan.add(s.slug); if (inPlan) nav({ to: "/your-plan" }); }} className="rounded-full border border-foreground/25 px-7 py-4 font-semibold">
                   {inPlan ? "In your plan — view →" : "Add to my plan"}
                 </button>

@@ -23,21 +23,21 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               <li><Link to="/work" className="hover:text-accent">Work</Link></li>
               <li><Link to="/how-it-works" className="hover:text-accent">How it works</Link></li>
-              <li><Link to="/about" className="hover:text-accent">About</Link></li>
+              <li><Link to="/about-us" className="hover:text-accent">About</Link></li>
               <li><Link to="/your-plan" className="hover:text-accent">Your plan</Link></li>
             </ul>
           </div>
           <div>
             <p className="eyebrow text-ink-foreground/50">Contact</p>
             <ul className="mt-4 space-y-2 text-sm text-ink-foreground/80">
-              <li>Phone: [Phone]</li>
-              <li>Email: [Email]</li>
-              <li>[Address]</li>
+              <li>Phone: +91 7017380716</li>
+              <li>Email: techeasmarketingagency@gmail.com</li>
+              <li>3rd floor, Vishnu Tower, 259/1, near Saras Hospital, Mangal Pandey Nagar, Ramgarhi, Meerut, Uttar Pradesh 250004</li>
               <li><a href={WHATSAPP_URL} className="hover:text-accent">Chat on WhatsApp</a></li>
             </ul>
           </div>
         </div>
-        <p className="mt-16 text-xs text-ink-foreground/40">© [year] Techeas Marketing</p>
+        <p className="mt-16 text-xs text-ink-foreground/40">© 2026 Techeas Marketing</p>
       </div>
     </footer>
   );

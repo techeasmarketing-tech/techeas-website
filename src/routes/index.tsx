@@ -30,7 +30,7 @@ function Home() {
             <p className="eyebrow text-accent">Techeas Marketing</p>
             <h1 className="display-xl mt-6">Marketing you can trace to <span className="text-primary">enquiries</span> and <span className="text-accent">sales</span></h1>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/contact" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-deep transition-transform hover:scale-105">Get a free mini-audit</Link>
+              <Link to="/contact-us" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-deep transition-transform hover:scale-105">Get a free mini-audit</Link>
               <a href={WHATSAPP_URL} className="rounded-full border border-foreground/20 bg-background/60 px-7 py-4 font-semibold backdrop-blur transition-colors hover:bg-background">Chat on WhatsApp</a>
             </div>
           </div>

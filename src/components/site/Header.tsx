@@ -6,8 +6,8 @@ const nav = [
   { to: "/services", label: "Services" },
   { to: "/work", label: "Work" },
   { to: "/how-it-works", label: "How it works" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about-us", label: "About" },
+  { to: "/contact-us", label: "Contact" },
 ] as const;
 
 export function Logo() {
@@ -46,7 +46,7 @@ export function Header() {
             {items.length > 0 && (
               <Link to="/your-plan" className="hidden rounded-full border border-foreground/20 px-4 py-2.5 text-sm font-semibold md:inline-flex">Your plan · {items.length}</Link>
             )}
-            <Link to="/contact" className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-transform hover:scale-105">
+            <Link to="/contact-us" className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-transform hover:scale-105">
               <span className="hidden sm:inline">Get a free mini-audit</span><span className="sm:hidden">Free audit</span>
             </Link>
             <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="relative z-[60] grid h-11 w-11 place-items-center rounded-full bg-ink text-ink-foreground lg:hidden">
@@ -63,7 +63,7 @@ export function Header() {
               className={`font-display text-5xl font-bold tracking-tight transition-all duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
               style={{ transitionDelay: open ? `${150 + i * 60}ms` : "0ms" }}>{n.label}</Link>
           ))}
-          <Link to="/contact" onClick={() => setOpen(false)} className="mt-8 self-start rounded-full bg-accent px-6 py-4 font-semibold text-accent-foreground">Get a free mini-audit</Link>
+          <Link to="/contact-us" onClick={() => setOpen(false)} className="mt-8 self-start rounded-full bg-accent px-6 py-4 font-semibold text-accent-foreground">Get a free mini-audit</Link>
         </nav>
       </div>
     </>
