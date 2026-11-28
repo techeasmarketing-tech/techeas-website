@@ -107,13 +107,12 @@ export function Faq({ items = defaultFaqs }: { items?: { q: string; a: string }[
   );
 }
 
-export function LeadForm({ submitLabel = "Get a free mini-audit", extra }: { submitLabel?: string; extra?: string }) {
+export function LeadForm({ submitLabel = "Get a free mini-audit" }: { submitLabel?: string }) {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
   if (sent) return (
     <div className="rounded-3xl bg-card p-10 text-card-foreground">
       <p className="font-display text-4xl font-bold">Thank you.</p>
-      <p className="mt-3 text-muted-foreground">We will reply within [N] working hours.{extra ? ` ${extra}` : ""}</p>
     </div>
   );
   const field = "w-full rounded-2xl border border-input bg-background px-5 py-4 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring/30";
@@ -141,7 +140,6 @@ export function ClosingCta() {
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-28 md:px-8 lg:grid-cols-2">
         <Reveal>
           <h2 className="display-xl">Start with a free mini-audit</h2>
-          <p className="mt-8 max-w-md text-lg opacity-80">Tell us about your business and we will reply within [N] working hours.</p>
           <a href={WHATSAPP_URL} className="mt-8 inline-flex rounded-full border border-primary-foreground/30 px-6 py-3 font-semibold">Or chat on WhatsApp →</a>
         </Reveal>
         <Reveal delay={150}><LeadForm /></Reveal>

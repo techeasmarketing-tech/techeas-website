@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
     <>
       <PageHero eyebrow="About" title="We measure marketing by what it brings in" body="We run social media and digital marketing for Indian businesses, and show you what every rupee produced." />
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-28 md:grid-cols-3 md:px-8">
-        {[["Traceable", "Every campaign is tied to enquiries, calls or orders."], ["Plain reports", "A short report every [week/month], in language you can act on."], ["Honest course-correction", "We change course when the numbers do not move."]].map(([h, b], i) => (
+        {[["Traceable", "Every campaign is tied to enquiries, calls or orders."], ["Honest course-correction", "We change course when the numbers do not move."]].map(([h, b], i) => (
           <Reveal key={h} delay={i * 100} className={`rounded-3xl p-10 ${i === 1 ? "bg-primary text-primary-foreground" : "bg-beige"}`}>
             <h2 className="text-4xl">{h}</h2><p className="mt-4 text-lg opacity-80">{b}</p>
           </Reveal>

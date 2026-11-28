@@ -19,7 +19,6 @@ export type Service = {
   short: string;
   heroTitle: string;
   heroBody: string;
-  price: string;
   fits: BizType[];
   getList: string[];
   pairs: string[];
@@ -27,7 +26,6 @@ export type Service = {
 
 const defaultGet = (name: string) => [
   `A plan for ${name.toLowerCase()} built around your real products and customers.`,
-  "Work delivered on an agreed schedule every [week/month].",
   "A one-page report on enquiries and what we will change.",
   "One call a month to go through it with you.",
 ];
@@ -39,7 +37,6 @@ export const services: Service[] = [
     short: "Posts, ads and brand visuals that look like you.",
     heroTitle: "Design that makes people stop and look",
     heroBody: "Social posts, ad creatives, brochures and brand visuals designed around your business and ready to use on every platform.",
-    price: "From ₹[X] a month",
     fits: ["local", "online", "b2b", "new"],
     getList: defaultGet("Graphic designing"),
     pairs: ["social-media-marketing", "video-editing"],
@@ -50,7 +47,6 @@ export const services: Service[] = [
     short: "Reels, ads and brand videos edited to hold attention.",
     heroTitle: "Videos edited to keep people watching",
     heroBody: "We turn your raw footage into reels, ads and brand videos cut for Instagram, YouTube and WhatsApp.",
-    price: "From ₹[X] a month",
     fits: ["local", "online", "new"],
     getList: defaultGet("Video editing"),
     pairs: ["brands-shoot", "social-media-marketing"],
@@ -61,7 +57,6 @@ export const services: Service[] = [
     short: "Be found when nearby customers search.",
     heroTitle: "Be found when nearby customers search",
     heroBody: "We set up and improve your Google listing and pages so people nearby find you first.",
-    price: "From ₹[X] a month",
     fits: ["local", "online", "b2b"],
     getList: defaultGet("SEO"),
     pairs: ["social-media-marketing", "websites-and-landing-pages"],
@@ -72,7 +67,6 @@ export const services: Service[] = [
     short: "Get your brand talked about in the right places.",
     heroTitle: "Get your brand talked about in the right places",
     heroBody: "We write and pitch your stories to media, bloggers and local publications so more people hear about you.",
-    price: "From ₹[X] a month",
     fits: ["b2b", "online", "new"],
     getList: defaultGet("PR marketing"),
     pairs: ["influencer-marketing", "social-media-marketing"],
@@ -83,7 +77,6 @@ export const services: Service[] = [
     short: "Product and brand shoots made around your real work.",
     heroTitle: "Shoots that show your brand as it really is",
     heroBody: "Photo and video shoots of your products, team and space, shot at your business, not stock images, and ready for your pages, ads and website.",
-    price: "From ₹[X] a shoot",
     fits: ["local", "online", "new"],
     getList: defaultGet("Brand shoots"),
     pairs: ["video-editing", "graphic-designing"],
@@ -94,12 +87,8 @@ export const services: Service[] = [
     short: "Weekly posts, replies and reports for your brand pages.",
     heroTitle: "Social media that brings in customers, not just likes",
     heroBody: "We plan, post and reply on your Instagram and Facebook pages and send you a report on what each post produced.",
-    price: "From ₹[X] a month",
     fits: ["local", "online", "new"],
     getList: [
-      "[X] posts and [Y] stories planned around your real products and customers.",
-      "Replies to comments and messages within [N] hours on working days.",
-      "Photos or short reels from one shoot every [N] weeks.",
       "A one-page report on followers, enquiries and what we will change.",
       "One call a month to go through it with you.",
     ],
@@ -111,7 +100,6 @@ export const services: Service[] = [
     short: "Creators who reach your customers, tracked to enquiries.",
     heroTitle: "Creators who bring you real customers",
     heroBody: "We find the right influencers for your audience, manage the campaign and track what each one produced.",
-    price: "From ₹[X] a campaign",
     fits: ["online", "new"],
     getList: defaultGet("Influencer marketing"),
     pairs: ["social-media-marketing", "pr-marketing"],
@@ -122,7 +110,6 @@ export const services: Service[] = [
     short: "Meta and Google campaigns tracked to enquiries and sales.",
     heroTitle: "Ads you can trace to enquiries and sales",
     heroBody: "We run Meta and Google campaigns and track every rupee to the calls, messages and orders it produced.",
-    price: "From ₹[X] a month plus your ad budget",
     fits: ["online", "b2b", "new", "local"],
     getList: defaultGet("Meta and Google ads"),
     pairs: ["websites-and-landing-pages", "lead-generation"],
@@ -133,7 +120,6 @@ export const services: Service[] = [
     short: "Digital campaigns for candidates and parties.",
     heroTitle: "Digital campaigns that reach people where they are",
     heroBody: "Social media, video, ads and on-ground content planned together for candidates and parties, with clear reporting on reach.",
-    price: "From ₹[X]",
     fits: [],
     getList: defaultGet("Political campaign"),
     pairs: ["social-media-marketing", "meta-and-google-ads"],
@@ -144,7 +130,6 @@ export const services: Service[] = [
     short: "Fast pages built to turn visits into calls.",
     heroTitle: "Pages built to turn visits into calls",
     heroBody: "Fast, clear websites and landing pages with one job: get the visitor to call, message or order.",
-    price: "From ₹[X]",
     fits: ["b2b", "new", "online"],
     getList: defaultGet("Your website"),
     pairs: ["meta-and-google-ads", "seo"],
@@ -155,7 +140,6 @@ export const services: Service[] = [
     short: "Forms and WhatsApp follow-up that your sales team can use.",
     heroTitle: "Leads your sales team can actually use",
     heroBody: "Forms, WhatsApp follow-up and simple tracking so every enquiry reaches someone who can close it.",
-    price: "From ₹[X] a month",
     fits: ["b2b", "online"],
     getList: defaultGet("Lead generation"),
     pairs: ["meta-and-google-ads", "websites-and-landing-pages"],
@@ -163,12 +147,6 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-export const proof = [
-  { big: "[X]", text: "enquiries a month for [Client], up from [Y] in [Z] months." },
-  { big: "[X]", text: "orders tracked to Instagram ads for [Client] in one quarter." },
-  { big: "[X]", text: "clients served across [N] cities since [year]." },
-];
 
 export const steps: { icon: "research" | "execute" | "optimize"; title: string; body: string; photo: ImageKey }[] = [
   {
@@ -191,22 +169,13 @@ export const steps: { icon: "research" | "execute" | "optimize"; title: string; 
   },
 ];
 
-export const pricing = [
-  { name: "Social media marketing", price: "₹[X]", note: "a month." },
-  { name: "Meta and Google ads", price: "₹[X]", note: "a month plus your ad budget." },
-  { name: "SEO", price: "₹[X]", note: "a month." },
-];
-
 export const testimonials = [
-  { quote: "[Testimonial quote from the client.]", name: "[Name]", biz: "[Business], [City]" },
-  { quote: "[Testimonial quote from the client.]", name: "[Name]", biz: "[Business], [City]" },
-  { quote: "[Testimonial quote from the client.]", name: "[Name]", biz: "[Business], [City]" },
+  { quote: "Highly satisfied with their services. A trusted digital marketing agency in Meerut for branding, social media, and lead generation.", name: "Vaibhav Joshi" },
+  { quote: "Website development service is well and good. Best marketing agency in Meerut: Creative graphic design and branding services. Thank you Teacheas meerut.", name: "Jeevan Dagar" },
+  { quote: "Their marketing strategies really helped our business grow. Best digital marketing agency in Meerut for online promotion.", name: "Vansh Valmiki" },
 ];
 
 export const faqs = [
-  { q: "How much should I spend?", a: "[Answer to be supplied.]" },
-  { q: "Is there a contract?", a: "[Answer to be supplied.]" },
-  { q: "How soon will I see results?", a: "[Answer to be supplied.]" },
   { q: "What will I see each month?", a: "A short report on enquiries, sales we can trace, and what we will change next." },
   { q: "What if it is not working?", a: "We change course when the numbers do not move." },
 ];

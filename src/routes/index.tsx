@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClientScene } from "@/components/three/ClientScene";
 import { Reveal } from "@/components/site/Reveal";
 import { BusinessTypes, ServiceGallery, Faq, ClosingCta, BrandMarquee, ProcessSection } from "@/components/site/Blocks";
-import { Photo, TeamGallery, TraceFlow } from "@/components/site/Media";
-import { images, pricing, testimonials, WHATSAPP_URL } from "@/lib/content";
+import { TeamGallery, TraceFlow } from "@/components/site/Media";
+import { testimonials, WHATSAPP_URL } from "@/lib/content";
 
 const title = "Techeas Marketing — Marketing you can trace to enquiries and sales";
 const desc = "Social media and digital marketing for Indian businesses. See what every rupee produced. Get a free mini-audit.";
@@ -29,7 +29,6 @@ function Home() {
           <div className="pointer-events-auto max-w-2xl">
             <p className="eyebrow text-accent">Techeas Marketing</p>
             <h1 className="display-xl mt-6">Marketing you can trace to <span className="text-primary">enquiries</span> and <span className="text-accent">sales</span></h1>
-            <p className="mt-8 max-w-lg text-lg text-muted-foreground">We run social media and digital marketing for Indian businesses, and show you what every rupee produced, every [week/month].</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/contact" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-deep transition-transform hover:scale-105">Get a free mini-audit</Link>
               <a href={WHATSAPP_URL} className="rounded-full border border-foreground/20 bg-background/60 px-7 py-4 font-semibold backdrop-blur transition-colors hover:bg-background">Chat on WhatsApp</a>
@@ -54,45 +53,7 @@ function Home() {
 
       <TraceFlow />
 
-      <section className="bg-beige">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-28 md:px-8 lg:grid-cols-[1.1fr_1fr]">
-          <Reveal>
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-primary shadow-deep">
-              <Photo image={images.team} parallax className="absolute inset-0" />
-              <div className="absolute inset-0 bg-primary/80" />
-              <div className="absolute inset-x-10 bottom-10 flex h-1/2 items-end gap-4">
-                {[22, 30, 28, 45, 60, 82, 100].map((h, i) => (
-                  <div key={i} className={`flex-1 rounded-t-xl ${i === 6 ? "bg-accent" : "bg-primary-foreground/25"}`} style={{ height: `${h}%` }} />
-                ))}
-              </div>
-              <p className="absolute left-10 top-10 eyebrow text-primary-foreground/60">Case study · [Client]</p>
-              <p className="absolute right-10 top-8 font-display text-8xl font-bold text-primary-foreground">[X]</p>
-            </div>
-          </Reveal>
-          <Reveal delay={150}>
-            <p className="eyebrow text-accent">Featured work</p>
-            <h2 className="display-lg mt-5">How [Client] went from [Y] to [X] enquiries a month</h2>
-            <p className="mt-6 text-lg text-muted-foreground">[Case-study summary to be supplied.]</p>
-            <Link to="/work" className="mt-8 inline-flex rounded-full bg-ink px-7 py-4 font-semibold text-ink-foreground">Read the full story</Link>
-          </Reveal>
-        </div>
-      </section>
-
       <ProcessSection />
-
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8">
-        <Reveal><h2 className="display-lg">What it costs</h2></Reveal>
-        <div className="mt-14 grid border-t md:grid-cols-3">
-          {pricing.map((p, i) => (
-            <Reveal key={p.name} delay={i * 100} className="border-b py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
-              <p className="eyebrow text-muted-foreground">{p.name}</p>
-              <p className="mt-6 text-muted-foreground">From</p>
-              <p className="font-display text-7xl font-bold tracking-tighter">{p.price}</p>
-              <p className="mt-2 text-muted-foreground">{p.note}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <section className="overflow-hidden bg-charcoal py-28 text-ink-foreground">
         <div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal><h2 className="display-lg">In their words</h2></Reveal></div>

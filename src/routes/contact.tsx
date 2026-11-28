@@ -14,7 +14,6 @@ export const Route = createFileRoute("/contact")({
         <div>
           <p className="eyebrow text-accent">Contact</p>
           <h1 className="display-xl mt-6">Start with a free mini-audit</h1>
-          <p className="mt-8 max-w-md text-lg text-muted-foreground">Tell us about your business and we will reply within [N] working hours.</p>
           <ul className="mt-10 space-y-3 text-lg">
             <li><a href={WHATSAPP_URL} className="font-semibold underline underline-offset-4">Chat on WhatsApp</a></li>
             <li>Phone: [Phone]</li><li>Email: [Email]</li><li>[Address]</li>

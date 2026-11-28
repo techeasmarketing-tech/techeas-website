@@ -30,13 +30,12 @@ function YourPlan() {
             <ul className="mt-6 divide-y border-y">
               {chosen.map((s) => (
                 <li key={s.slug} className="flex items-center justify-between gap-6 py-6">
-                  <div><p className="font-display text-2xl font-bold">{s.name}</p><p className="text-muted-foreground">{s.price}</p></div>
+                  <div><p className="font-display text-2xl font-bold">{s.name}</p></div>
                   <button onClick={() => plan.remove(s.slug)} className="rounded-full border px-4 py-2 text-sm font-semibold hover:border-accent hover:text-accent">Remove</button>
                 </li>
               ))}
             </ul>
           )}
-          {chosen.length > 0 && <p className="mt-6 text-lg">Estimated starting total: <b className="font-display text-2xl">₹[X] a month</b></p>}
 
           {others.length > 0 && (
             <>
@@ -51,7 +50,6 @@ function YourPlan() {
             <p className="eyebrow opacity-70">What happens next</p>
             <ol className="mt-4 list-decimal space-y-2 pl-5">
               <li>We review your plan and your current pages.</li>
-              <li>We send you a free mini-audit within [N] working hours.</li>
               <li>We agree what a good month looks like, then start.</li>
             </ol>
           </div>

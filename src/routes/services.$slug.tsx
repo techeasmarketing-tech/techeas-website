@@ -43,7 +43,6 @@ function ServiceDetail() {
               <p className="eyebrow text-accent">{s.name}</p>
               <h1 className="display-xl mt-6">{s.heroTitle}</h1>
               <p className="mt-8 max-w-xl text-lg text-muted-foreground">{s.heroBody}</p>
-              <p className="mt-6 font-display text-3xl font-bold">{s.price}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/contact" className="rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground">Get a free mini-audit</Link>
                 <button onClick={() => { plan.add(s.slug); if (inPlan) nav({ to: "/your-plan" }); }} className="rounded-full border border-foreground/25 px-7 py-4 font-semibold">
@@ -89,14 +88,8 @@ function ServiceDetail() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-28 md:grid-cols-2 md:px-8">
-        <Reveal className="rounded-3xl bg-beige p-10">
-          <p className="eyebrow text-accent">Proof</p>
-          <p className="mt-6 font-display text-8xl font-bold">[X]</p>
-          <p className="mt-3 text-lg">[Result for this service for [Client]].</p>
-        </Reveal>
         <Reveal delay={120} className="rounded-3xl border p-10">
           <p className="eyebrow text-accent">Price and fit</p>
-          <p className="mt-6 font-display text-5xl font-bold">{s.price}</p>
           {s.fits.length > 0 && (
             <p className="mt-4 text-muted-foreground">Best for: {s.fits.map((f) => ({ local: "local shops and clinics", online: "online brands", b2b: "B2B and services firms", new: "new businesses" })[f]).join(", ")}.</p>
           )}
